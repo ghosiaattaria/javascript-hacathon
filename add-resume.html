@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Resume</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <h2>Create Resume</h2>
+
+  <input type="text" id="title" placeholder="Resume Title">
+
+  <h3>Personal Info</h3>
+  <input type="text" id="fullName" placeholder="Full Name">
+  <input type="email" id="email" placeholder="Email">
+
+  <h3>Education</h3>
+  <input type="text" id="degree" placeholder="Degree">
+  <input type="text" id="institution" placeholder="Institution Name">
+  <input type="text" id="graduationYear" placeholder="Graduation Year">
+
+  <h3>Work Experience</h3>
+  <input type="text" id="jobTitle" placeholder="Job Title">
+  <input type="text" id="company" placeholder="Company Name">
+  <textarea id="jobDescription" placeholder="Job Description"></textarea>
+
+  <h3>Projects / Certifications</h3>
+  <textarea id="projects" placeholder="Projects / Certifications"></textarea>
+
+  <h3>Languages</h3>
+  <input type="text" id="languages" placeholder="Languages">
+
+  <h3>Skills (comma separated)</h3>
+  <input type="text" id="skills">
+
+  <h3>Profile Summary</h3>
+  <textarea id="summary"></textarea>
+
+  <h3>Template</h3>
+  <select id="template">
+    <option value="professional">Professional</option>
+  </select>
+
+  <button id="saveResume">Save Resume</button>
+
+ <script type="module" src="js/addResume.js"></script>
+
+</body>
+</html>

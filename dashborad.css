@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, #1e1b4b, #312e81, #4c1d95);
+  padding: 60px 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+h2 {
+  text-align: center;
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(135deg, #a78bfa, #ec4899, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -2px;
+  position: relative;
+  z-index: 1;
+}
+
+#search {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto 50px;
+  display: block;
+  padding: 18px 50px 18px 24px;
+  border: 2px solid rgba(167, 139, 250, 0.2);
+  border-radius: 16px;
+  font-size: 16px;
+  font-family: 'Poppins', sans-serif;
+  background: rgba(30, 27, 75, 0.6);
+  backdrop-filter: blur(10px);
+  color: #f3f4f6;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cpath d='m21 21-4.35-4.35'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 22px;
+}
+
+#search::placeholder {
+  color: #a78bfa;
+  opacity: 0.5;
+}
+
+#search:focus {
+  outline: none;
+  border-color: #a78bfa;
+  background-color: rgba(30, 27, 75, 0.8);
+  box-shadow: 
+    0 0 0 4px rgba(167, 139, 250, 0.15),
+    0 8px 30px rgba(167, 139, 250, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Resume card styling - WITH BORDER AND EQUAL HEIGHT */
+.resume-card {
+  background: linear-gradient(145deg, rgba(45, 42, 90, 0.8), rgba(30, 27, 75, 0.7));
+  backdrop-filter: blur(15px);
+  border: 2.5px solid #a78bfa;
+  border-radius: 20px;
+  padding: 32px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(167, 139, 250, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.resume-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #a78bfa, #ec4899, #8b5cf6, #a78bfa);
+  background-size: 200% 100%;
+  animation: gradientMove 3s linear infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+.resume-card:hover {
+  transform: translateY(-8px);
+  border-color: #ec4899;
+  box-shadow: 
+    0 0 0 1px rgba(236, 72, 153, 0.4),
+    0 20px 50px rgba(139, 92, 246, 0.4),
+    0 0 40px rgba(236, 72, 153, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.resume-card h3 {
+  color: #f8fafc;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: -0.8px;
+  background: linear-gradient(135deg, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.resume-card .resume-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.resume-card .meta-tag {
+  background: rgba(167, 139, 250, 0.15);
+  color: #e0e7ff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid rgba(167, 139, 250, 0.3);
+}
+
+.resume-card p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.resume-card .skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.resume-card .skill-tag {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+  color: #c7d2fe;
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.resume-card .actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.resume-card button {
+  flex: 1;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.resume-card .btn-view {
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  color: white;
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.resume-card .btn-view:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg, #a78bfa, #818cf8);
+}
+
+.resume-card .btn-edit {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  box-shadow: 0 6px 20px rgba(59, 130, 246, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.resume-card .btn-edit:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.5);
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+}
+
+.resume-card .btn-delete {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.resume-card .btn-delete:hover {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(239, 68, 68, 0.5);
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: #c4b5fd;
+  font-size: 18px;
+  grid-column: 1 / -1;
+  background: rgba(30, 27, 75, 0.4);
+  border-radius: 20px;
+  border: 2px dashed rgba(167, 139, 250, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  body {
+    padding: 40px 20px;
+  }
+
+  h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 10px;
+  }
+
+  #search {
+    padding: 16px 45px 16px 20px;
+    font-size: 15px;
+    margin-bottom: 35px;
+  }
+
+  .resume-card {
+    padding: 28px;
+  }
+
+  .resume-card h3 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  h2 {
+    font-size: 32px;
+  }
+
+  body {
+    padding: 30px 16px;
+  }
+
+  .resume-card h3 {
+    font-size: 20px;
+  }
+
+  .resume-card .actions {
+    flex-direction: column;
+  }
+
+  .resume-card button {
+    width: 100%;
+  }
+}
